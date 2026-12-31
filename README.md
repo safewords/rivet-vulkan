@@ -35,7 +35,7 @@ On Linux the process must be able to open the card's `/dev/dri/renderD*`.
 `cargo test` runs on the first card that Vulkan has, and skips what needs one if
 there is none. `RIVET_VULKAN_ANY=1` lets it take any device, the CPU too, and
 `RIVET_REQUIRE_CARD=1` makes it fail without one. The codecs are tested in
-rivet-codec: `RIVET_COMPUTE=vulkan cargo test --test cuda_decode` and the like.
+rivet-codec: `RIVET_COMPUTE=vulkan cargo test --test card_decode` and the like.
 
 A driver compiles a kernel when it is first used, and most keep the result on
 disk: about ten seconds for all of them on that RX 550, once.
