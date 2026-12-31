@@ -5,16 +5,16 @@
 //! so more of the work is here:
 //!
 //! - memory is reached by plain addresses, as the kernels' parameter blocks have
-//!   them, but it is copied by buffer and offset: [`Pieces`] finds one by the other;
+//!   them, but it is copied by buffer and offset: `Pieces` finds one by the other;
 //! - a stream is a list of commands that is being written, handed to the card
 //!   when it is long enough or something is about to wait for it. A barrier
 //!   before each command keeps them in order;
 //! - an event is a number that the stream's semaphore is to reach;
 //! - a kernel is a pipeline, compiled when it is first used, for groups of
-//!   [`GROUP`] items.
+//!   `GROUP` items.
 //!
 //! The kernels are a form of their own (`kernels::vulkan`): a shader for each.
-//! They need Vulkan 1.2, and the features that [`refusal`] asks for.
+//! They need Vulkan 1.2, and the features that `refusal` asks for.
 //!
 //! Needs a Vulkan loader (`libvulkan1`) and the card's driver at run time, and
 //! nothing at build time.
