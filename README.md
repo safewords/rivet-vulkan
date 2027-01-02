@@ -40,6 +40,20 @@ rivet-codec: `RIVET_COMPUTE=vulkan cargo test --test card_decode` and the like.
 A driver compiles a kernel when it is first used, and most keep the result on
 disk: about ten seconds for all of them on that RX 550, once.
 
+## Committing
+
+Formatting, clippy (with its pedantic lints) and the tests are checked before
+a commit, so that what is pushed has passed them. Turn the hook on once in
+each clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+It runs the commands in [`.githooks/checks`](.githooks/checks) when a commit
+stages something they could judge, and refuses the commit at the first that
+fails.
+
 ## Licence
 
 See [LICENSE.md](LICENSE.md) and [NOTICE](NOTICE).
